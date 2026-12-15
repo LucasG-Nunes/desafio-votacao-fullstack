@@ -2,9 +2,9 @@ services:
   postgres:
     image: postgres:15-alpine
     environment:
-      POSTGRES_DB: votacao_db
-      POSTGRES_USER: votacao_user
-      POSTGRES_PASSWORD: votacao_password
+      POSTGRES_DB: ${POSTGRES_DB:-votacao_db}
+      POSTGRES_USER: ${POSTGRES_USER:-votacao_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-votacao_password}
     ports:
       - "5432:5432"
     volumes:
@@ -12,7 +12,7 @@ services:
     networks:
       - votacao-network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U votacao_user -d votacao_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-votacao_user} -d ${POSTGRES_DB:-votacao_db}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -20,9 +20,11 @@ services:
   backend:
     build: ./backend
     environment:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/votacao_db
-      SPRING_DATASOURCE_USERNAME: votacao_user
-      SPRING_DATASOURCE_PASSWORD: votacao_password
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-votacao_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-votacao_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-votacao_password}
+      APP_CORS_ALLOWED_ORIGINS: ${APP_CORS_ALLOWED_ORIGINS:-http://localhost:5173}
+      EXTERNAL_CPF_VALIDATOR_URL: ${EXTERNAL_CPF_VALIDATOR_URL:-http://localhost:8080/external/cpf}
     ports:
       - "8080:8080"
     depends_on:
@@ -35,7 +37,7 @@ services:
     build:
       context: ./frontend
       args:
-        VITE_API_URL: http://localhost:8080
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
     ports:
       - "5173:80"
     depends_on:
