@@ -29,3 +29,8 @@ dist-ssr
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Variáveis de ambiente
+.env
+.env.*
+!.env.example
