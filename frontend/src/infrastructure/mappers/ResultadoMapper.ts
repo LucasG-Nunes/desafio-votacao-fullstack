@@ -15,7 +15,7 @@ export class ResultadoMapper {
       dto.sessaoId,
       dto.votosSim,
       dto.votosNao,
-      dto.resultado
+      dto.resultado,
     );
   }
 }

@@ -20,4 +20,3 @@ describe("VotoMapper", () => {
     expect(result.registradoEm.toISOString()).toBe("2026-08-10T11:45:00.000Z");
   });
 });
-

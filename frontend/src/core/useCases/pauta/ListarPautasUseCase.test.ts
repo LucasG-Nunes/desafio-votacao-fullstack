@@ -24,4 +24,3 @@ describe("ListarPautasUseCase", () => {
     expect(result).toHaveLength(2);
   });
 });
-

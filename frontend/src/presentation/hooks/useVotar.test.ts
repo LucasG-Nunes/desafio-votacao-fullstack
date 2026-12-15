@@ -22,7 +22,11 @@ describe("useVotar", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -56,4 +60,3 @@ describe("useVotar", () => {
     expect(result.current.data).toBe(mockVoto);
   });
 });
-

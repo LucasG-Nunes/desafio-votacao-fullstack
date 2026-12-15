@@ -21,7 +21,11 @@ describe("usePautaDetalhes", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -38,7 +42,7 @@ describe("usePautaDetalhes", () => {
       pautaId,
       "Pauta em Teste",
       new Date(),
-      new SessaoResumo("sessao-1", true, new Date())
+      new SessaoResumo("sessao-1", true, new Date()),
     );
     mockExecute.mockResolvedValue(mockDetalhe);
     const wrapper = createWrapper();
@@ -65,4 +69,3 @@ describe("usePautaDetalhes", () => {
     expect(mockExecute).not.toHaveBeenCalled();
   });
 });
-

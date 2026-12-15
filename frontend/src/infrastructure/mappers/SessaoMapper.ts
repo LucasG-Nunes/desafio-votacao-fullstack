@@ -13,7 +13,7 @@ export class SessaoMapper {
       dto.id,
       dto.pauta_id,
       new Date(dto.data_abertura),
-      new Date(dto.data_fechamento)
+      new Date(dto.data_fechamento),
     );
   }
 }

@@ -48,4 +48,3 @@ describe("CadastrarAssociadoUseCase", () => {
     expect(mockRepository.cadastrar).not.toHaveBeenCalled();
   });
 });
-

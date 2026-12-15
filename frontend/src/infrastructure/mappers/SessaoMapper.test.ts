@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { SessaoMapper, type SessaoDTO } from "@/infrastructure/mappers/SessaoMapper";
+import {
+  SessaoMapper,
+  type SessaoDTO,
+} from "@/infrastructure/mappers/SessaoMapper";
 import { SessaoVotacao } from "@/core/entities/SessaoVotacao";
 
 describe("SessaoMapper", () => {
@@ -22,7 +25,8 @@ describe("SessaoMapper", () => {
     expect(result.dataAbertura).toBeInstanceOf(Date);
     expect(result.dataAbertura.toISOString()).toBe("2026-07-01T09:00:00.000Z");
     expect(result.dataFechamento).toBeInstanceOf(Date);
-    expect(result.dataFechamento.toISOString()).toBe("2026-07-01T09:15:00.000Z");
+    expect(result.dataFechamento.toISOString()).toBe(
+      "2026-07-01T09:15:00.000Z",
+    );
   });
 });
-

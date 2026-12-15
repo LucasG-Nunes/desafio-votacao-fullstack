@@ -55,7 +55,9 @@ describe("PautaMapper", () => {
       expect(result.sessao?.id).toBe("sessao-99");
       expect(result.sessao?.aberta).toBe(true);
       expect(result.sessao?.dataFechamento).toBeInstanceOf(Date);
-      expect(result.sessao?.dataFechamento.toISOString()).toBe("2026-04-01T15:00:00.000Z");
+      expect(result.sessao?.dataFechamento.toISOString()).toBe(
+        "2026-04-01T15:00:00.000Z",
+      );
     });
 
     it("deve converter PautaDetalheDTO com sessão nula para PautaDetalhe com sessao nula", () => {
@@ -83,7 +85,7 @@ describe("PautaMapper", () => {
       const pauta = new Pauta(
         "pauta-4",
         "Eleição de diretoria",
-        new Date("2026-06-20T12:00:00.000Z")
+        new Date("2026-06-20T12:00:00.000Z"),
       );
 
       // Act
@@ -98,4 +100,3 @@ describe("PautaMapper", () => {
     });
   });
 });
-

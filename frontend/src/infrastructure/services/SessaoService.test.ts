@@ -37,7 +37,9 @@ describe("SessaoService", () => {
 
       // Assert
       expect(api.post).toHaveBeenCalledTimes(1);
-      expect(api.post).toHaveBeenCalledWith(`/pautas/${pautaId}/sessoes`, { tempoMinutos: 15 });
+      expect(api.post).toHaveBeenCalledWith(`/pautas/${pautaId}/sessoes`, {
+        tempoMinutos: 15,
+      });
       expect(result).toBeInstanceOf(SessaoVotacao);
       expect(result.id).toBe("sessao-1");
       expect(result.pautaId).toBe(pautaId);
@@ -66,4 +68,3 @@ describe("SessaoService", () => {
     });
   });
 });
-

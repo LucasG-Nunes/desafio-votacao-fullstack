@@ -2,7 +2,7 @@ export class SessaoResumo {
   constructor(
     readonly id: string,
     readonly aberta: boolean,
-    readonly dataFechamento: Date
+    readonly dataFechamento: Date,
   ) {}
 }
 
@@ -11,6 +11,6 @@ export class PautaDetalhe {
     readonly id: string,
     readonly descricao: string,
     readonly criadoEm: Date,
-    readonly sessao: SessaoResumo | null
+    readonly sessao: SessaoResumo | null,
   ) {}
 }
