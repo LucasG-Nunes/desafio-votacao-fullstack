@@ -16,8 +16,7 @@ export const usePautas = () => {
   });
 
   const mutation = useMutation({
-    mutationFn: (data: { titulo: string; descricao: string }) =>
-      criarPautaUseCase.execute(data.titulo, data.descricao),
+    mutationFn: (descricao: string) => criarPautaUseCase.execute(descricao),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["pautas"] });
     },

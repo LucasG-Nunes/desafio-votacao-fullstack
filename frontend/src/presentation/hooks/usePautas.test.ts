@@ -16,7 +16,11 @@ describe("usePautas", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -29,7 +33,9 @@ describe("usePautas", () => {
       new Pauta("1", "Pauta 1", new Date()),
       new Pauta("2", "Pauta 2", new Date()),
     ];
-    const spyListar = vi.spyOn(ListarPautasUseCase.prototype, "execute").mockResolvedValue(mockPautas);
+    const spyListar = vi
+      .spyOn(ListarPautasUseCase.prototype, "execute")
+      .mockResolvedValue(mockPautas);
     const wrapper = createWrapper();
 
     // Act
@@ -45,18 +51,19 @@ describe("usePautas", () => {
     // Arrange
     const mockPauta = new Pauta("3", "Nova Pauta", new Date());
     vi.spyOn(ListarPautasUseCase.prototype, "execute").mockResolvedValue([]);
-    const spyCriar = vi.spyOn(CriarPautaUseCase.prototype, "execute").mockResolvedValue(mockPauta);
+    const spyCriar = vi
+      .spyOn(CriarPautaUseCase.prototype, "execute")
+      .mockResolvedValue(mockPauta);
     const wrapper = createWrapper();
 
     // Act
     const { result } = renderHook(() => usePautas(), { wrapper });
 
     await act(async () => {
-      await result.current.criarPauta({ titulo: "Titulo", descricao: "Nova Pauta" });
+      await result.current.criarPauta("Nova Pauta");
     });
 
     // Assert
-    expect(spyCriar).toHaveBeenCalledWith("Titulo", "Nova Pauta");
+    expect(spyCriar).toHaveBeenCalledWith("Nova Pauta");
   });
 });
-
