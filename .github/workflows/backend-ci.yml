@@ -8,9 +8,6 @@ on:
       - '.github/workflows/backend-ci.yml'
   pull_request:
     branches: [main]
-    paths:
-      - 'backend/**'
-      - '.github/workflows/backend-ci.yml'
   workflow_dispatch:
 
 concurrency:
@@ -22,7 +19,7 @@ permissions:
 
 jobs:
   build:
-    name: Testes e build
+    name: Backend - Testes e build
     runs-on: ubuntu-latest
     defaults:
       run:
