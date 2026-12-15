@@ -3,3 +3,6 @@ dist/
 playwright-report/
 test-results/
 .git/
+.env
+.env.*
+!.env.example
