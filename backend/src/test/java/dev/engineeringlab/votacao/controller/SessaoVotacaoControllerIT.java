@@ -162,7 +162,7 @@ class SessaoVotacaoControllerIT extends AbstractIntegrationTest {
                 .body("sessaoId", equalTo(sessaoSalva.getId().toString()))
                 .body("votosSim", equalTo(2))
                 .body("votosNao", equalTo(0))
-                .body("status", equalTo("APROVADA"));
+                .body("resultado", equalTo("APROVADA"));
     }
 
     @Test

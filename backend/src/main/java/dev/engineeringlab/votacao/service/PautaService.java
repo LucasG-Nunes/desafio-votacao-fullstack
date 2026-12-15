@@ -27,11 +27,7 @@ public class PautaService {
 
         Pauta pautaSalva = repository.save(pauta);
 
-        return new PautaResponseDTO(
-                pautaSalva.getId(),
-                pautaSalva.getDescricao(),
-                pautaSalva.getCriadaEm()
-        );
+        return toResponse(pautaSalva);
     }
 
     public PautaDetalheResponseDTO buscarDetalhesPorId(UUID pautaId) {
@@ -57,7 +53,17 @@ public class PautaService {
         );
     }
 
-    public List<Pauta> buscarPautas (){
-        return repository.findAll();
+    public List<PautaResponseDTO> buscarPautas() {
+        return repository.findAll().stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    private PautaResponseDTO toResponse(Pauta pauta) {
+        return new PautaResponseDTO(
+                pauta.getId(),
+                pauta.getDescricao(),
+                pauta.getCriadaEm()
+        );
     }
 }

@@ -188,7 +188,7 @@ class SessaoVotacaoServiceTest {
         assertEquals(sessaoId, resultado.sessaoId());
         assertEquals(10L, resultado.votosSim());
         assertEquals(3L, resultado.votosNao());
-//        assertEquals("APROVADA", resultado.status());
+        assertEquals("APROVADA", resultado.resultado());
     }
 
     @Test
@@ -209,7 +209,7 @@ class SessaoVotacaoServiceTest {
         ResultadoPautaResponseDTO resultado = service.obterResultado(pautaId);
 
         // Assert
-//        assertEquals("REJEITADA", resultado.status());
+        assertEquals("REJEITADA", resultado.resultado());
     }
 
     @Test
@@ -230,7 +230,7 @@ class SessaoVotacaoServiceTest {
         ResultadoPautaResponseDTO resultado = service.obterResultado(pautaId);
 
         // Assert
-//        assertEquals("EMPATADA", resultado.status());
+        assertEquals("EMPATADA", resultado.resultado());
     }
 
     @Test

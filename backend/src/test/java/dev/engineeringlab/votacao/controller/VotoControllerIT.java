@@ -105,7 +105,7 @@ class VotoControllerIT extends AbstractIntegrationTest {
         .then()
                 .statusCode(409)
                 .body("status", equalTo(409))
-                .body("titulo", equalTo("Conflito de Dados"))
+                .body("erro", equalTo("Conflito de Dados"))
                 .body("mensagem", equalTo("Operação negada: Este associado já registrou um voto para esta sessão."));
     }
 
@@ -196,7 +196,7 @@ class VotoControllerIT extends AbstractIntegrationTest {
         .then()
                 .statusCode(400)
                 .body("status", equalTo(400))
-                .body("titulo", equalTo("Regra de Negócio Violada"))
+                .body("erro", equalTo("Regra de Negócio Violada"))
                 .body("mensagem", containsString("UNABLE_TO_VOTE"));
     }
 }
