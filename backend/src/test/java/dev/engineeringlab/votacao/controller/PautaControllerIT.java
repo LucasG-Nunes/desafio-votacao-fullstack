@@ -48,7 +48,7 @@ class PautaControllerIT extends AbstractIntegrationTest {
                 .statusCode(201)
                 .body("id", notNullValue())
                 .body("descricao", equalTo("Nova Pauta para Votação"))
-                .body("criadaEm", notNullValue());
+                .body("criadoEm", notNullValue());
     }
 
     @Test
@@ -64,7 +64,7 @@ class PautaControllerIT extends AbstractIntegrationTest {
         .then()
                 .statusCode(400)
                 .body("status", equalTo(400))
-                .body("titulo", equalTo("Erro de Validação nos Campos"))
+                .body("erro", equalTo("Erro de Validação nos Campos"))
                 .body("mensagem", equalTo("A descrição da pauta não pode estar em branco"));
     }
 
@@ -82,7 +82,8 @@ class PautaControllerIT extends AbstractIntegrationTest {
         .then()
                 .statusCode(200)
                 .body("size()", greaterThanOrEqualTo(1))
-                .body("[0].descricao", equalTo("Pauta Listagem"));
+                .body("[0].descricao", equalTo("Pauta Listagem"))
+                .body("[0].criadoEm", notNullValue());
     }
 
     @Test

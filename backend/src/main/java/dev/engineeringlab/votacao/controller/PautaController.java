@@ -1,6 +1,5 @@
 package dev.engineeringlab.votacao.controller;
 
-import dev.engineeringlab.votacao.domain.Pauta;
 import dev.engineeringlab.votacao.dto.request.PautaRequestDTO;
 import dev.engineeringlab.votacao.dto.response.PautaDetalheResponseDTO;
 import dev.engineeringlab.votacao.dto.response.PautaResponseDTO;
@@ -10,7 +9,6 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 
 import java.util.List;
 import java.util.UUID;
@@ -28,8 +26,8 @@ public class PautaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Pauta>> buscarPautas(){
-        List<Pauta> response = service.buscarPautas();
+    public ResponseEntity<List<PautaResponseDTO>> buscarPautas(){
+        List<PautaResponseDTO> response = service.buscarPautas();
         return ResponseEntity.ok(response);
     }
 

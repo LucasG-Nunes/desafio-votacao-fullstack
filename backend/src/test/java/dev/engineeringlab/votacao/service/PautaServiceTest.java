@@ -57,7 +57,7 @@ class PautaServiceTest {
         assertNotNull(response);
         assertEquals(idEsperado, response.id());
         assertEquals("Nova Pauta de Teste", response.descricao());
-//        assertEquals(agora, response.criadaEm());
+        assertEquals(agora, response.criadoEm());
         verify(repository, times(1)).save(any(Pauta.class));
     }
 
@@ -174,10 +174,13 @@ class PautaServiceTest {
         when(repository.findAll()).thenReturn(List.of(pauta1, pauta2));
 
         // Act
-        List<Pauta> pautas = service.buscarPautas();
+        List<PautaResponseDTO> pautas = service.buscarPautas();
 
         // Assert
         assertEquals(2, pautas.size());
+        assertEquals(pauta1.getId(), pautas.get(0).id());
+        assertEquals("Pauta 1", pautas.get(0).descricao());
+        assertEquals(pauta1.getCriadaEm(), pautas.get(0).criadoEm());
         verify(repository, times(1)).findAll();
     }
 }
