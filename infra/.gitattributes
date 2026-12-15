@@ -1,0 +1,2 @@
+# O user_data da EC2 é um script de shell: CRLF quebraria a execução no Linux
+* text=auto eol=lf
