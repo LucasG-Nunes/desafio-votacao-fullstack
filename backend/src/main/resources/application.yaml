@@ -1,5 +1,7 @@
 server:
   port: ${SERVER_PORT:8080}
+  # Considera os cabeçalhos X-Forwarded-* enviados pelo proxy (ex.: CloudFront)
+  forward-headers-strategy: framework
 
 spring:
   application:

@@ -1,0 +1,14 @@
+# Copie para terraform.tfvars e ajuste. O terraform.tfvars real nunca é versionado.
+
+aws_region   = "us-east-1"
+project_name = "desafio-votacao"
+
+db_name     = "votacao_db"
+db_username = "votacao_user"
+# De 8 a 128 caracteres, sem espaços e sem / @ "
+db_password = "TROQUE_ESTA_SENHA"
+
+ec2_instance_type = "t3.micro"
+db_instance_class = "db.t4g.micro"
+
+docker_image = "ghcr.io/lucasg-nunes/desafio-votacao-backend:latest"
