@@ -3,6 +3,6 @@ export class SessaoVotacao {
     readonly id: string,
     readonly pautaId: string,
     readonly dataAbertura: Date,
-    readonly dataFechamento: Date
+    readonly dataFechamento: Date,
   ) {}
 }

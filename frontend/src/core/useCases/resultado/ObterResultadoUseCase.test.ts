@@ -22,4 +22,3 @@ describe("ObterResultadoUseCase", () => {
     expect(result).toBe(mockResultado);
   });
 });
-

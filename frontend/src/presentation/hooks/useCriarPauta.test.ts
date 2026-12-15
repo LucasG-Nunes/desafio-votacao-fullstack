@@ -22,7 +22,11 @@ describe("useCriarPauta", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -53,4 +57,3 @@ describe("useCriarPauta", () => {
     expect(result.current.data).toBe(mockPauta);
   });
 });
-

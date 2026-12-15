@@ -27,12 +27,12 @@ export function AssociadoForm({ onSuccess }: AssociadoFormProps) {
   const onSubmit = ({ cpf }: AssociadoFormData) => {
     cadastrar(cpf, {
       onSuccess: () => {
-        console.log('deu certo');
+        console.log("deu certo");
         onSuccess?.();
       },
       onError: () => {
-        console.log('deu erro');
-      }
+        console.log("deu erro");
+      },
     });
   };
 
@@ -42,7 +42,9 @@ export function AssociadoForm({ onSuccess }: AssociadoFormProps) {
       <div>
         <label>CPF:</label>
         <input placeholder="Apenas números" {...register("cpf")} />
-        {errors.cpf && <span style={{ color: "red" }}>{errors.cpf.message}</span>}
+        {errors.cpf && (
+          <span style={{ color: "red" }}>{errors.cpf.message}</span>
+        )}
       </div>
       {error && <div style={{ color: "red" }}>Erro ao cadastrar CPF.</div>}
       <button type="submit" disabled={isPending}>

@@ -23,4 +23,3 @@ describe("CriarPautaUseCase", () => {
     expect(result.descricao).toBe(descricao);
   });
 });
-

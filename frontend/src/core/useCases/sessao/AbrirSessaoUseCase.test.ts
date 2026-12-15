@@ -12,7 +12,7 @@ describe("AbrirSessaoUseCase", () => {
       "sessao-1",
       pautaId,
       new Date(),
-      new Date(Date.now() + 30 * 60000)
+      new Date(Date.now() + 30 * 60000),
     );
     const mockRepository = {
       abrirSessao: vi.fn().mockResolvedValue(mockSessao),
@@ -24,7 +24,10 @@ describe("AbrirSessaoUseCase", () => {
 
     // Assert
     expect(mockRepository.abrirSessao).toHaveBeenCalledTimes(1);
-    expect(mockRepository.abrirSessao).toHaveBeenCalledWith(pautaId, duracaoMinutos);
+    expect(mockRepository.abrirSessao).toHaveBeenCalledWith(
+      pautaId,
+      duracaoMinutos,
+    );
     expect(result).toBe(mockSessao);
   });
 
@@ -35,7 +38,7 @@ describe("AbrirSessaoUseCase", () => {
       "sessao-2",
       pautaId,
       new Date(),
-      new Date(Date.now() + 60000)
+      new Date(Date.now() + 60000),
     );
     const mockRepository = {
       abrirSessao: vi.fn().mockResolvedValue(mockSessao),
@@ -62,4 +65,3 @@ describe("AbrirSessaoUseCase", () => {
     expect(mockRepository.abrirSessao).not.toHaveBeenCalled();
   });
 });
-

@@ -1,11 +1,11 @@
-import { Routes, Route } from 'react-router-dom'
-import { MainLayoutTemplate } from './presentation/templates/MainLayoutTemplate'
+import { Routes, Route } from "react-router-dom";
+import { MainLayoutTemplate } from "./presentation/templates/MainLayoutTemplate";
 
-import './App.css'
-import { LoginPage } from './presentation/pages/LoginPage'
-import { PautasListPage } from './presentation/pages/PautasListPage'
-import { PautaDetailPage } from './presentation/pages/PautaDetailPage'
-import { VotacaoPage } from './presentation/pages/VotacaoPage'
+import "./App.css";
+import { LoginPage } from "./presentation/pages/LoginPage";
+import { PautasListPage } from "./presentation/pages/PautasListPage";
+import { PautaDetailPage } from "./presentation/pages/PautaDetailPage";
+import { VotacaoPage } from "./presentation/pages/VotacaoPage";
 
 function App() {
   return (
@@ -17,7 +17,7 @@ function App() {
         <Route path="/votar/:sessaoId" element={<VotacaoPage />} />
       </Route>
     </Routes>
-  )
+  );
 }
 
-export default App
+export default App;

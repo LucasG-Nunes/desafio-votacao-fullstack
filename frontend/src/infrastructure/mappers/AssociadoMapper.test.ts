@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { AssociadoMapper, type AssociadoDTO } from "@/infrastructure/mappers/AssociadoMapper";
+import {
+  AssociadoMapper,
+  type AssociadoDTO,
+} from "@/infrastructure/mappers/AssociadoMapper";
 import { Associado } from "@/core/entities/Associado";
 
 describe("AssociadoMapper", () => {
@@ -19,4 +22,3 @@ describe("AssociadoMapper", () => {
     expect(result.cpf).toBe("12345678901");
   });
 });
-

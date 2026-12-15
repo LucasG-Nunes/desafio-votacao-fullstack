@@ -21,7 +21,11 @@ describe("useResultadoPauta", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -34,12 +38,20 @@ describe("useResultadoPauta", () => {
   it("deve buscar o resultado da pauta através do UseCase", async () => {
     // Arrange
     const pautaId = "pauta-88";
-    const mockResultado = new Resultado(pautaId, "sessao-1", 30, 10, "APROVADA");
+    const mockResultado = new Resultado(
+      pautaId,
+      "sessao-1",
+      30,
+      10,
+      "APROVADA",
+    );
     mockExecute.mockResolvedValue(mockResultado);
     const wrapper = createWrapper();
 
     // Act
-    const { result } = renderHook(() => useResultadoPauta(pautaId), { wrapper });
+    const { result } = renderHook(() => useResultadoPauta(pautaId), {
+      wrapper,
+    });
 
     // Assert
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
@@ -48,4 +60,3 @@ describe("useResultadoPauta", () => {
     expect(result.current.data).toBe(mockResultado);
   });
 });
-
