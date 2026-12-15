@@ -22,7 +22,11 @@ describe("useAbrirSessao", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -38,7 +42,7 @@ describe("useAbrirSessao", () => {
       "sessao-123",
       "pauta-123",
       new Date(),
-      new Date(Date.now() + 600000)
+      new Date(Date.now() + 600000),
     );
     mockExecute.mockResolvedValue(mockSessao);
     const wrapper = createWrapper();
@@ -47,7 +51,10 @@ describe("useAbrirSessao", () => {
     const { result } = renderHook(() => useAbrirSessao(), { wrapper });
 
     await act(async () => {
-      await result.current.mutateAsync({ pautaId: "pauta-123", duracaoMinutos: 10 });
+      await result.current.mutateAsync({
+        pautaId: "pauta-123",
+        duracaoMinutos: 10,
+      });
     });
 
     // Assert
@@ -57,4 +64,3 @@ describe("useAbrirSessao", () => {
     expect(result.current.data).toBe(mockSessao);
   });
 });
-

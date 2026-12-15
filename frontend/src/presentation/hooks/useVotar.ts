@@ -15,7 +15,9 @@ export function useVotar() {
     mutationFn: ({ sessaoId, associadoId, decisao }: VotarParams) =>
       registrarVotoUseCase.execute(sessaoId, associadoId, decisao),
     onSuccess: (_, variables) => {
-      queryClient.invalidateQueries({ queryKey: ["resultado", variables.sessaoId] });
+      queryClient.invalidateQueries({
+        queryKey: ["resultado", variables.sessaoId],
+      });
       queryClient.invalidateQueries({ queryKey: ["pautas"] });
     },
   });

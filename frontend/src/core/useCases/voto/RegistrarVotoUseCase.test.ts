@@ -20,7 +20,11 @@ describe("RegistrarVotoUseCase", () => {
 
     // Assert
     expect(mockRepository.registrar).toHaveBeenCalledTimes(1);
-    expect(mockRepository.registrar).toHaveBeenCalledWith(sessaoId, associadoId, decisao);
+    expect(mockRepository.registrar).toHaveBeenCalledWith(
+      sessaoId,
+      associadoId,
+      decisao,
+    );
     expect(result).toBe(mockVoto);
   });
 
@@ -32,10 +36,15 @@ describe("RegistrarVotoUseCase", () => {
     const useCase = new RegistrarVotoUseCase(mockRepository);
 
     // Act & Assert
-    await expect(useCase.execute("", "assoc-1", "SIM")).rejects.toThrow("Parâmetros inválidos");
-    await expect(useCase.execute("sessao-1", "", "SIM")).rejects.toThrow("Parâmetros inválidos");
-    await expect(useCase.execute("sessao-1", "assoc-1", "" as unknown as "SIM")).rejects.toThrow("Parâmetros inválidos");
+    await expect(useCase.execute("", "assoc-1", "SIM")).rejects.toThrow(
+      "Parâmetros inválidos",
+    );
+    await expect(useCase.execute("sessao-1", "", "SIM")).rejects.toThrow(
+      "Parâmetros inválidos",
+    );
+    await expect(
+      useCase.execute("sessao-1", "assoc-1", "" as unknown as "SIM"),
+    ).rejects.toThrow("Parâmetros inválidos");
     expect(mockRepository.registrar).not.toHaveBeenCalled();
   });
 });
-

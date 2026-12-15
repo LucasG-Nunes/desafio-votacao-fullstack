@@ -1,5 +1,5 @@
-import { Pauta } from '@/core/entities/Pauta';
-import { PautaDetalhe, SessaoResumo } from '@/core/entities/PautaDetalhe';
+import { Pauta } from "@/core/entities/Pauta";
+import { PautaDetalhe, SessaoResumo } from "@/core/entities/PautaDetalhe";
 
 export interface PautaDTO {
   id: string;
@@ -20,20 +20,23 @@ export interface PautaDetalheDTO {
 
 export class PautaMapper {
   static toDomain(dto: PautaDTO): Pauta {
-    return new Pauta(
-      dto.id,
-      dto.descricao,
-      new Date(dto.criadoEm)
-    );
+    return new Pauta(dto.id, dto.descricao, new Date(dto.criadoEm));
   }
 
   static detalheToDomain(dto: PautaDetalheDTO): PautaDetalhe {
-    const sessao = dto.sessao ? new SessaoResumo(
-      dto.sessao.id,
-      dto.sessao.aberta,
-      new Date(dto.sessao.dataFechamento)
-    ) : null;
-    return new PautaDetalhe(dto.id, dto.descricao, new Date(dto.criadoEm), sessao);
+    const sessao = dto.sessao
+      ? new SessaoResumo(
+          dto.sessao.id,
+          dto.sessao.aberta,
+          new Date(dto.sessao.dataFechamento),
+        )
+      : null;
+    return new PautaDetalhe(
+      dto.id,
+      dto.descricao,
+      new Date(dto.criadoEm),
+      sessao,
+    );
   }
 
   static toDTO(pauta: Pauta): PautaDTO {

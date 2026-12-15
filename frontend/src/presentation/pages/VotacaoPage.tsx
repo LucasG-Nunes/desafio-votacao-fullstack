@@ -18,7 +18,9 @@ export function VotacaoPage() {
   return (
     <div>
       <VotoForm sessaoId={sessaoId!} associadoId={associadoId} />
-      <button style={{ marginTop: "24px" }} onClick={() => navigate(-1)}>Voltar</button>
+      <button style={{ marginTop: "24px" }} onClick={() => navigate(-1)}>
+        Voltar
+      </button>
     </div>
   );
 }
