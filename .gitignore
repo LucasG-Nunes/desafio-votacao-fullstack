@@ -2,3 +2,11 @@
 .env
 .env.*
 !.env.example
+
+# Terraform (o state e os planos guardam a senha do banco em texto puro)
+# Versionados: infra/terraform.tfvars.example e infra/.terraform.lock.hcl
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/*.tfvars
+infra/*.tfplan
