@@ -4,6 +4,6 @@ export class Resultado {
     readonly sessaoId: string,
     readonly votosSim: number,
     readonly votosNao: number,
-    readonly resultado: string
+    readonly resultado: string,
   ) {}
 }

@@ -38,9 +38,9 @@ export function AbrirSessaoForm({ pautaId, onSuccess }: AbrirSessaoFormProps) {
           if (onSuccess) onSuccess();
         },
         onError: () => {
-          console.log('deu erro');
-        }
-      }
+          console.log("deu erro");
+        },
+      },
     );
   };
 
@@ -64,7 +64,11 @@ export function AbrirSessaoForm({ pautaId, onSuccess }: AbrirSessaoFormProps) {
         )}
       </div>
 
-      {error && <div style={{ color: "red", marginTop: "8px" }}>Erro ao tentar abrir a sessão.</div>}
+      {error && (
+        <div style={{ color: "red", marginTop: "8px" }}>
+          Erro ao tentar abrir a sessão.
+        </div>
+      )}
 
       <button type="submit" disabled={isPending} style={{ marginTop: "16px" }}>
         {isPending ? "Abrindo..." : "Abrir Sessão"}

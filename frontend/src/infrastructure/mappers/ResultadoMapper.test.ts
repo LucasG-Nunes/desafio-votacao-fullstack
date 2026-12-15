@@ -1,5 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { ResultadoMapper, type ResultadoDTO } from "@/infrastructure/mappers/ResultadoMapper";
+import {
+  ResultadoMapper,
+  type ResultadoDTO,
+} from "@/infrastructure/mappers/ResultadoMapper";
 import { Resultado } from "@/core/entities/Resultado";
 
 describe("ResultadoMapper", () => {
@@ -25,4 +28,3 @@ describe("ResultadoMapper", () => {
     expect(result.resultado).toBe("APROVADA");
   });
 });
-

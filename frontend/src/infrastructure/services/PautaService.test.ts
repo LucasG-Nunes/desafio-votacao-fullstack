@@ -47,7 +47,11 @@ describe("PautaService", () => {
     it("deve chamar GET /pautas/:id e retornar Pauta mapeada com sucesso", async () => {
       // Arrange
       const pautaId = "pauta-10";
-      const mockDTO = { id: pautaId, descricao: "Pauta Detalhada", criadoEm: "2026-01-01T00:00:00.000Z" };
+      const mockDTO = {
+        id: pautaId,
+        descricao: "Pauta Detalhada",
+        criadoEm: "2026-01-01T00:00:00.000Z",
+      };
       (api.get as Mock).mockResolvedValue({ data: mockDTO });
 
       // Act
@@ -127,4 +131,3 @@ describe("PautaService", () => {
     });
   });
 });
-

@@ -6,5 +6,7 @@ import { BuscarDetalhesPautaUseCase } from "@/core/useCases/pauta/BuscarDetalhes
 const pautaService = new PautaService();
 
 export const makeCriarPautaUseCase = () => new CriarPautaUseCase(pautaService);
-export const makeListarPautasUseCase = () => new ListarPautasUseCase(pautaService);
-export const makeBuscarDetalhesPautaUseCase = () => new BuscarDetalhesPautaUseCase(pautaService);
+export const makeListarPautasUseCase = () =>
+  new ListarPautasUseCase(pautaService);
+export const makeBuscarDetalhesPautaUseCase = () =>
+  new BuscarDetalhesPautaUseCase(pautaService);

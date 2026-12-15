@@ -23,7 +23,11 @@ describe("useCadastrarAssociado", () => {
       },
     });
     return ({ children }: { children: ReactNode }) =>
-      React.createElement(QueryClientProvider, { client: queryClient }, children);
+      React.createElement(
+        QueryClientProvider,
+        { client: queryClient },
+        children,
+      );
   };
 
   beforeEach(() => {
@@ -53,7 +57,8 @@ describe("useCadastrarAssociado", () => {
     expect(mockExecute).toHaveBeenCalledWith(cpf);
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
     expect(localStorage.getItem("associadoId")).toBe("assoc-77");
-    expect(queryClient.getQueryData(["associadoLogado"])).toEqual(mockAssociado);
+    expect(queryClient.getQueryData(["associadoLogado"])).toEqual(
+      mockAssociado,
+    );
   });
 });
-

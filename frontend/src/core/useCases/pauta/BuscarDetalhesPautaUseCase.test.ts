@@ -11,7 +11,7 @@ describe("BuscarDetalhesPautaUseCase", () => {
       pautaId,
       "Pauta Teste",
       new Date(),
-      new SessaoResumo("sessao-1", true, new Date())
+      new SessaoResumo("sessao-1", true, new Date()),
     );
     const mockRepository = {
       buscarDetalhes: vi.fn().mockResolvedValue(mockDetalhe),
@@ -39,4 +39,3 @@ describe("BuscarDetalhesPautaUseCase", () => {
     expect(mockRepository.buscarDetalhes).not.toHaveBeenCalled();
   });
 });
-
