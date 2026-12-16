@@ -1,0 +1,39 @@
+:root {
+  --canvas: #060608;
+  --canvas-alto: #09090b;
+  --superficie: #101116;
+  --superficie-alta: #14161d;
+  --superficie-hover: #1a1c25;
+  --borda: rgba(255, 255, 255, 0.08);
+  --borda-campo: #6f7380;
+  --borda-hover: rgba(255, 255, 255, 0.16);
+
+  --titulo: #ffffff;
+  --texto: #e4e4e7;
+  --texto-suave: #8e929e;
+
+  --ativo-fundo: #ffffff;
+  --ativo-texto: #09090b;
+  --ativo-brilho: 0 0 24px rgba(255, 255, 255, 0.14);
+
+  --foco: #f5b942;
+
+  --ambar: #f5b942;
+  --ambar-fundo: rgba(245, 185, 66, 0.1);
+  --ambar-borda: rgba(245, 185, 66, 0.28);
+  --sim: #5fd3a2;
+  --sim-fundo: rgba(95, 211, 162, 0.09);
+  --sim-borda: rgba(95, 211, 162, 0.3);
+  --nao: #f08a80;
+  --nao-fundo: rgba(240, 138, 128, 0.09);
+  --nao-borda: rgba(240, 138, 128, 0.3);
+
+  --fonte: "Geist Variable", system-ui, "Segoe UI", Roboto, sans-serif;
+  --fonte-mono: "Geist Mono Variable", ui-monospace, Consolas, monospace;
+
+  --raio-controle: 10px;
+  --raio-barra: 12px;
+  --raio-painel: 18px;
+
+  --saida: cubic-bezier(0.22, 1, 0.36, 1);
+}

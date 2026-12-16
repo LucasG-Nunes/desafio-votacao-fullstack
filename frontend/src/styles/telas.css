@@ -1,0 +1,245 @@
+/* Pautas */
+.titulo-lista {
+  margin: 44px 0 16px;
+}
+
+.lista {
+  display: grid;
+  gap: 10px;
+}
+
+.cartao-pauta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 20px;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background: var(--superficie);
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.cartao-pauta:hover {
+  border-color: var(--borda-hover);
+  background: var(--superficie-alta);
+}
+
+.cartao-pauta > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.cartao-pauta strong {
+  display: block;
+  color: var(--titulo);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.cartao-pauta small {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.cartao-pauta svg {
+  flex: none;
+  color: var(--texto-suave);
+  transition: transform 0.25s var(--saida);
+}
+
+.cartao-pauta:hover svg {
+  transform: translateX(3px);
+  color: var(--titulo);
+}
+
+.vazio {
+  display: grid;
+  gap: 6px;
+  padding: 36px 24px;
+  border: 1px dashed var(--borda-hover);
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* Detalhe */
+.voltar {
+  margin: 0 0 20px -10px;
+}
+
+.pauta-titulo {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.painel-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cronometro {
+  color: var(--titulo);
+  font-size: clamp(3rem, 2rem + 5vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apuração */
+.apuracao-situacao {
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  line-height: 1.1;
+}
+
+.apuracao-situacao[data-resultado="APROVADA"] {
+  color: var(--sim);
+}
+
+.apuracao-situacao[data-resultado="REJEITADA"] {
+  color: var(--nao);
+}
+
+.apuracao-linhas {
+  display: grid;
+  gap: 18px;
+}
+
+.apuracao-linha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.apuracao-linha dd {
+  color: var(--titulo);
+  font-variant-numeric: tabular-nums;
+}
+
+.apuracao-linha dd span {
+  margin-left: 8px;
+  color: var(--texto-suave);
+  font-weight: 400;
+}
+
+.apuracao-barra {
+  grid-column: 1 / -1;
+}
+
+.barra {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--superficie-hover);
+}
+
+.barra-valor {
+  height: 100%;
+  border-radius: 5px;
+  transform-origin: left;
+}
+
+.barra-sim {
+  background: var(--sim);
+}
+
+.barra-nao {
+  background: var(--nao);
+}
+
+/* Voto */
+.opcoes-voto {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.opcao-voto {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  min-height: 190px;
+  padding: 20px 22px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-painel);
+  background: var(--superficie);
+  font-size: clamp(2.25rem, 1.6rem + 3vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    opacity 0.2s;
+}
+
+.opcao-voto[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.45;
+}
+
+.opcao-voto[aria-pressed="true"] {
+  opacity: 1;
+}
+
+.opcao-sim {
+  color: var(--sim);
+}
+
+.opcao-sim:hover,
+.opcao-sim[aria-pressed="true"] {
+  border-color: var(--sim);
+  background: var(--sim-fundo);
+}
+
+.opcao-nao {
+  color: var(--nao);
+}
+
+.opcao-nao:hover,
+.opcao-nao[aria-pressed="true"] {
+  border-color: var(--nao);
+  background: var(--nao-fundo);
+}
+
+.voto-confirmado {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+
+.voto-selo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--sim-borda);
+  border-radius: 50%;
+  background: var(--sim-fundo);
+  color: var(--sim);
+}
+
+@media (max-width: 560px) {
+  .painel {
+    padding: 20px;
+  }
+
+  .linha-formulario {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .opcao-voto {
+    min-height: 150px;
+    padding: 18px;
+  }
+}

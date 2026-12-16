@@ -1,0 +1,266 @@
+.cabecalho {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 36px;
+}
+
+.cabecalho > p:last-child:not(.eyebrow) {
+  max-width: 52ch;
+  color: var(--texto-suave);
+}
+
+.eyebrow {
+  color: var(--ambar);
+  font: 500 0.75rem/1.4 var(--fonte-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.painel {
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-painel);
+  background: var(--superficie);
+}
+
+.pilha {
+  display: grid;
+  gap: 16px;
+}
+
+.pilha > .botao-secundario {
+  justify-self: start;
+}
+
+.suave {
+  color: var(--texto-suave);
+}
+
+/* Botões */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-controle);
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+
+.botao[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.botao-primario {
+  background: var(--ativo-fundo);
+  color: var(--ativo-texto);
+  box-shadow: var(--ativo-brilho);
+}
+
+.botao-primario:hover:not([aria-disabled="true"]) {
+  box-shadow: 0 0 34px rgba(255, 255, 255, 0.24);
+}
+
+.botao-secundario {
+  border-color: var(--borda);
+  background: var(--superficie-alta);
+  color: var(--texto);
+}
+
+.botao-secundario:hover:not([aria-disabled="true"]) {
+  border-color: var(--borda-hover);
+}
+
+.botao-discreto {
+  padding: 0 10px;
+  background: transparent;
+  color: var(--texto-suave);
+}
+
+.botao-discreto:hover:not([aria-disabled="true"]) {
+  color: var(--titulo);
+}
+
+.girando {
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Campos */
+.campo {
+  display: grid;
+  gap: 8px;
+}
+
+.campo label {
+  font-size: 0.875rem;
+  font-weight: 560;
+}
+
+.campo input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--borda-campo);
+  border-radius: var(--raio-controle);
+  background: var(--superficie-alta);
+  color: var(--titulo);
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.campo input::placeholder {
+  color: #858995;
+}
+
+.campo input:hover {
+  border-color: var(--texto-suave);
+}
+
+.campo input:focus-visible {
+  outline: 2px solid var(--foco);
+  outline-offset: 1px;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--nao);
+}
+
+.campo-ajuda {
+  color: var(--texto-suave);
+  font-size: 0.875rem;
+}
+
+.campo-erro {
+  color: var(--nao);
+  font-size: 0.875rem;
+}
+
+.linha-formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.linha-formulario .botao {
+  min-height: 48px;
+}
+
+/* Alertas */
+.alerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid;
+  border-radius: var(--raio-controle);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.alerta svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.alerta-erro {
+  border-color: var(--nao-borda);
+  background: var(--nao-fundo);
+  color: var(--nao);
+}
+
+.alerta-sucesso {
+  border-color: var(--sim-borda);
+  background: var(--sim-fundo);
+  color: var(--sim);
+}
+
+.alerta-info {
+  border-color: var(--ambar-borda);
+  background: var(--ambar-fundo);
+  color: var(--ambar);
+}
+
+/* Status */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 11px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-size: 0.8125rem;
+  font-weight: 560;
+}
+
+.status-ponto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-aberta {
+  border-color: var(--ambar-borda);
+  background: var(--ambar-fundo);
+  color: var(--ambar);
+}
+
+.status-aberta .status-ponto {
+  animation: pulsar 1.8s ease-out infinite;
+}
+
+@keyframes pulsar {
+  from {
+    box-shadow: 0 0 0 0 rgba(245, 185, 66, 0.55);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 9px rgba(245, 185, 66, 0);
+  }
+}
+
+/* Esqueletos */
+.esqueleto {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.07) 50%,
+      transparent 70%
+    )
+    var(--superficie-alta);
+  background-size: 220% 100%;
+  animation: reluzir 1.5s linear infinite;
+}
+
+@keyframes reluzir {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}

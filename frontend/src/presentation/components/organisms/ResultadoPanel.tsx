@@ -1,30 +1,70 @@
 import { useResultadoPauta } from "@/presentation/hooks/useResultadoPauta";
+import { Alerta } from "@/presentation/components/molecules/Alerta";
+import { LinhaApuracao } from "@/presentation/components/molecules/LinhaApuracao";
+import { ConteudoCarregando } from "@/presentation/components/molecules/ConteudoCarregando";
+
+const TITULOS: Record<string, string> = {
+  APROVADA: "Pauta aprovada",
+  REJEITADA: "Pauta rejeitada",
+  EMPATADA: "Votação empatada",
+};
 
 export function ResultadoPanel({ pautaId }: { pautaId: string }) {
   const { data: resultado, isLoading, error } = useResultadoPauta(pautaId);
 
-  if (isLoading) return <div>Carregando resultados...</div>;
+  if (isLoading)
+    return (
+      <ConteudoCarregando
+        rotulo="Carregando resultados..."
+        className="pilha"
+        esqueletos={[
+          { altura: 36, largura: "60%" },
+          { altura: 42 },
+          { altura: 42 },
+        ]}
+      />
+    );
   if (error || !resultado)
     return (
-      <div>Os resultados ainda não estão disponíveis ou ocorreu um erro.</div>
+      <Alerta tipo="erro">
+        Os resultados ainda não estão disponíveis ou ocorreu um erro.
+      </Alerta>
     );
 
+  const total = resultado.votosSim + resultado.votosNao;
+
   return (
-    <div
-      style={{ padding: "24px", border: "1px solid #ccc", marginTop: "24px" }}
-    >
-      <h2>Resultado da Votação</h2>
-      <p>
-        <strong>Votos SIM:</strong> {resultado.votosSim}
-      </p>
-      <p>
-        <strong>Votos NÃO:</strong> {resultado.votosNao}
-      </p>
-      <h3
-        style={{ color: resultado.resultado === "APROVADA" ? "green" : "red" }}
-      >
-        Situação: {resultado.resultado}
-      </h3>
+    <div className="pilha" data-testid="painel-resultado">
+      <div>
+        <h2
+          data-testid="resultado-situacao"
+          className="apuracao-situacao"
+          data-resultado={resultado.resultado}
+        >
+          {TITULOS[resultado.resultado] ?? resultado.resultado}
+        </h2>
+        <p className="suave numerico">
+          {total === 0
+            ? "Nenhum voto foi registrado"
+            : total === 1
+              ? "1 voto apurado"
+              : `${total} votos apurados`}
+        </p>
+      </div>
+      <dl className="apuracao-linhas">
+        <LinhaApuracao
+          rotulo="SIM"
+          votos={resultado.votosSim}
+          total={total}
+          cor="sim"
+        />
+        <LinhaApuracao
+          rotulo="NÃO"
+          votos={resultado.votosNao}
+          total={total}
+          cor="nao"
+        />
+      </dl>
     </div>
   );
 }

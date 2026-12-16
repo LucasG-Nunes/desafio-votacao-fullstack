@@ -2,6 +2,11 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useAbrirSessao } from "@/presentation/hooks/useAbrirSessao";
+import { Alerta } from "@/presentation/components/molecules/Alerta";
+import { Botao } from "@/presentation/components/atoms/Botao";
+import { CampoFormulario } from "@/presentation/components/molecules/CampoFormulario";
+import { MensagemCampo } from "@/presentation/components/atoms/MensagemCampo";
+import { mensagemDeErro } from "@/utils/mensagemDeErro";
 
 const abrirSessaoSchema = z.object({
   duracaoMinutos: z
@@ -12,7 +17,9 @@ const abrirSessaoSchema = z.object({
     .or(z.nan().transform(() => undefined)),
 });
 
-type AbrirSessaoFormData = z.infer<typeof abrirSessaoSchema>;
+interface AbrirSessaoFormData {
+  duracaoMinutos?: number;
+}
 
 interface AbrirSessaoFormProps {
   pautaId: string;
@@ -33,46 +40,52 @@ export function AbrirSessaoForm({ pautaId, onSuccess }: AbrirSessaoFormProps) {
   const onSubmit = (data: AbrirSessaoFormData) => {
     abrirSessao(
       { pautaId, duracaoMinutos: data.duracaoMinutos },
-      {
-        onSuccess: () => {
-          if (onSuccess) onSuccess();
-        },
-        onError: () => {
-          console.log("deu erro");
-        },
-      },
+      { onSuccess: () => onSuccess?.() },
     );
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="abrir-sessao-form">
-      <h3>Abrir Sessão de Votação</h3>
-
-      <div className="form-group">
-        <label htmlFor="duracaoMinutos">Duração (minutos)</label>
-        <input
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="pilha"
+      data-testid="form-sessao"
+      noValidate
+    >
+      <div className="linha-formulario">
+        <CampoFormulario
           id="duracaoMinutos"
+          rotulo="Duração (minutos)"
+          data-testid="campo-duracao"
+          className="numerico"
           type="number"
+          inputMode="numeric"
           placeholder="1"
+          invalido={!!errors.duracaoMinutos}
+          aria-describedby="duracao-ajuda"
           {...register("duracaoMinutos", { valueAsNumber: true })}
         />
-        {errors.duracaoMinutos && (
-          <span style={{ color: "red", display: "block" }}>
-            {/* {errors.duracaoMinutos.message} */}
-            <h1>deu erro</h1>
-          </span>
-        )}
+        <Botao
+          type="submit"
+          data-testid="botao-abrir-sessao"
+          carregando={isPending}
+        >
+          {isPending ? "Abrindo..." : "Abrir sessão"}
+        </Botao>
       </div>
-
-      {error && (
-        <div style={{ color: "red", marginTop: "8px" }}>
-          Erro ao tentar abrir a sessão.
-        </div>
+      {errors.duracaoMinutos ? (
+        <MensagemCampo key="erro" id="duracao-ajuda" tipo="erro">
+          {errors.duracaoMinutos.message}
+        </MensagemCampo>
+      ) : (
+        <MensagemCampo key="ajuda" id="duracao-ajuda" tipo="ajuda">
+          Sem preencher, a sessão dura 1 minuto.
+        </MensagemCampo>
       )}
-
-      <button type="submit" disabled={isPending} style={{ marginTop: "16px" }}>
-        {isPending ? "Abrindo..." : "Abrir Sessão"}
-      </button>
+      {error && (
+        <Alerta tipo="erro">
+          {mensagemDeErro(error, "Erro ao tentar abrir a sessão.")}
+        </Alerta>
+      )}
     </form>
   );
 }
