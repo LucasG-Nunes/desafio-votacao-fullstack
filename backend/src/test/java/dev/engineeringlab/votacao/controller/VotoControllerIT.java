@@ -13,6 +13,9 @@ import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
@@ -199,5 +202,48 @@ class VotoControllerIT extends AbstractIntegrationTest {
                 .body("erro", equalTo("Regra de Negócio Violada"))
                 .body("mensagem", containsString("UNABLE_TO_VOTE"));
     }
-}
 
+    @ParameterizedTest
+    @CsvSource(delimiter = '|', quoteCharacter = '`', textBlock = """
+            {"decisao": "SIM"}                                                        | O ID do associado é obrigatório
+            {"associadoId": null, "decisao": "SIM"}                                   | O ID do associado é obrigatório
+            {"associadoId": "", "decisao": "SIM"}                                     | O ID do associado é obrigatório
+            {"associadoId": "0b1f7c1e-6f0e-4a53-9a39-3f1f5f6f7a10"}                   | Decisão é necessária para votar (SIM ou NAO)
+            {"associadoId": "0b1f7c1e-6f0e-4a53-9a39-3f1f5f6f7a10", "decisao": null}  | Decisão é necessária para votar (SIM ou NAO)
+            """)
+    @DisplayName("POST /api/v1/sessoes/{sessaoId}/votos - Deve retornar 400 quando faltar um campo obrigatório")
+    void deveRetornar400QuandoFaltarCampoObrigatorio(String payload, String mensagem) {
+        verificarVotoRejeitado(payload, "Erro de Validação nos Campos", mensagem);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {
+            "{\"associadoId\": \"0b1f7c1e-6f0e-4a53-9a39-3f1f5f6f7a10\", \"decisao\": \"TALVEZ\"}",
+            "{\"associadoId\": \"nao-e-uuid\", \"decisao\": \"SIM\"}",
+            "{\"associadoId\":"
+    })
+    @DisplayName("POST /api/v1/sessoes/{sessaoId}/votos - Deve retornar 400 quando o corpo não puder ser lido")
+    void deveRetornar400QuandoCorpoForIlegivel(String payload) {
+        verificarVotoRejeitado(payload, "Requisição Inválida",
+                "O corpo da requisição está ausente, malformado ou tem valores inválidos.");
+    }
+
+    private void verificarVotoRejeitado(String payload, String erro, String mensagem) {
+        Pauta pauta = pautaRepository.save(new Pauta(null, "Pauta Payload Inválido", null));
+        SessaoVotacao sessao = sessaoVotacaoRepository.save(
+                new SessaoVotacao(null, pauta, null, LocalDateTime.now().plusMinutes(10)));
+
+        given()
+                .contentType(ContentType.JSON)
+                .body(payload)
+        .when()
+                .post("/api/v1/sessoes/{sessaoId}/votos", sessao.getId())
+        .then()
+                .statusCode(400)
+                .body("timestamp", notNullValue())
+                .body("status", equalTo(400))
+                .body("erro", equalTo(erro))
+                .body("mensagem", equalTo(mensagem))
+                .body("caminho", equalTo("/api/v1/sessoes/" + sessao.getId() + "/votos"));
+    }
+}

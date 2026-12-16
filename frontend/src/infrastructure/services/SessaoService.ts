@@ -17,6 +17,6 @@ export class SessaoService implements ISessaoRepository {
       `/pautas/${pautaId}/sessoes`,
       payload,
     );
-    return SessaoMapper.toDomain(response.data);
+    return SessaoMapper.toDomain(response.data, pautaId);
   }
 }

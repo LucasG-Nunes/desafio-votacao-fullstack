@@ -26,9 +26,8 @@ describe("SessaoService", () => {
       const duracaoMinutos = 15;
       const mockDTO = {
         id: "sessao-1",
-        pauta_id: pautaId,
-        data_abertura: "2026-03-01T10:00:00.000Z",
-        data_fechamento: "2026-03-01T10:15:00.000Z",
+        dataAbertura: "2026-03-01T10:00:00.503512",
+        dataFechamento: "2026-03-01T10:15:00.501027",
       };
       (api.post as Mock).mockResolvedValue({ data: mockDTO });
 
@@ -43,6 +42,9 @@ describe("SessaoService", () => {
       expect(result).toBeInstanceOf(SessaoVotacao);
       expect(result.id).toBe("sessao-1");
       expect(result.pautaId).toBe(pautaId);
+      expect(result.dataFechamento).toEqual(
+        new Date(2026, 2, 1, 10, 15, 0, 501),
+      );
     });
 
     it("deve chamar POST /pautas/:pautaId/sessoes com payload vazio quando duracaoMinutos não for informado", async () => {
@@ -50,9 +52,8 @@ describe("SessaoService", () => {
       const pautaId = "pauta-20";
       const mockDTO = {
         id: "sessao-2",
-        pauta_id: pautaId,
-        data_abertura: "2026-03-01T10:00:00.000Z",
-        data_fechamento: "2026-03-01T10:01:00.000Z",
+        dataAbertura: "2026-03-01T10:00:00.503512",
+        dataFechamento: "2026-03-01T10:01:00.501027",
       };
       (api.post as Mock).mockResolvedValue({ data: mockDTO });
 
