@@ -1,26 +1,55 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
 import { VotoForm } from "@/presentation/components/organisms/VotoForm";
+import { Botao } from "@/presentation/components/atoms/Botao";
+import { CabecalhoPagina } from "@/presentation/components/molecules/CabecalhoPagina";
+import { ICONE_DECORATIVO } from "@/presentation/constants/icones";
+import { useTituloDaPagina } from "@/presentation/hooks/useTituloDaPagina";
 
 export function VotacaoPage() {
   const { sessaoId } = useParams<{ sessaoId: string }>();
   const navigate = useNavigate();
+  const { state } = useLocation();
   const associadoId = localStorage.getItem("associadoId");
+  const descricao = (state as { descricao?: string } | null)?.descricao;
+
+  useTituloDaPagina("Votação");
 
   if (!associadoId) {
     return (
-      <div>
-        <p>Você precisa estar identificado para votar.</p>
-        <button onClick={() => navigate("/")}>Ir para Login</button>
+      <div data-testid="pagina-votacao">
+        <CabecalhoPagina
+          eyebrow="Falta um passo"
+          titulo="Identifique-se antes de votar"
+        >
+          Você precisa estar identificado para votar. Basta informar o CPF.
+        </CabecalhoPagina>
+        <Botao data-testid="botao-informar-cpf" onClick={() => navigate("/")}>
+          Informar CPF
+        </Botao>
       </div>
     );
   }
 
   return (
-    <div>
-      <VotoForm sessaoId={sessaoId!} associadoId={associadoId} />
-      <button style={{ marginTop: "24px" }} onClick={() => navigate(-1)}>
+    <div data-testid="pagina-votacao">
+      <Botao
+        variante="discreto"
+        data-testid="botao-voltar"
+        className="voltar"
+        onClick={() => navigate(-1)}
+      >
+        <ChevronLeft {...ICONE_DECORATIVO} />
         Voltar
-      </button>
+      </Botao>
+      <CabecalhoPagina
+        eyebrow="Qual o seu voto?"
+        titulo={descricao ?? "Registre seu voto"}
+        tamanho="pauta"
+      >
+        O voto é enviado assim que você escolhe e não pode ser alterado.
+      </CabecalhoPagina>
+      <VotoForm sessaoId={sessaoId!} associadoId={associadoId} />
     </div>
   );
 }
