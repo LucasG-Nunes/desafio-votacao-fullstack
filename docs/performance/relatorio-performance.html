@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Test Report: 2026-09-17 19:26</title>
+    <title>Teste de carga: registro de votos</title>
     <style>
       * {
         margin: 0;
@@ -473,7 +473,7 @@
       <header>
         <h1>
           <svg width="50" height="45" viewBox="0 0 50 45" fill="none"><path d="M31.968 34.681a2.007 2.007 0 002.011-2.003c0-1.106-.9-2.003-2.011-2.003a2.007 2.007 0 00-2.012 2.003c0 1.106.9 2.003 2.012 2.003z" fill="white"></path><path d="M39.575 0L27.154 16.883 16.729 9.31 0 45h50L39.575 0zM23.663 37.17l-2.97-4.072v4.072h-2.751V22.038l2.75 1.989v7.66l3.659-5.014 2.086 1.51-3.071 4.21 3.486 4.776h-3.189v.001zm8.305.17c-2.586 0-4.681-2.088-4.681-4.662 0-1.025.332-1.972.896-2.743l4.695-6.435 2.086 1.51-2.239 3.07a4.667 4.667 0 013.924 4.6c0 2.572-2.095 4.66-4.681 4.66z" fill="white"></path></svg>
-          Test Report: 2026-09-17 19:26
+          Teste de carga: registro de votos
         </h1>
       </header>
 
@@ -484,16 +484,16 @@
             <i class="fas fa-globe icon"></i>
             <h4>Total Requests</h4>
             <div class="metric-value">
-              3237
+              12119
               
             </div>
           </div>
           
           
-            <div class="metric-card danger">
-              <i class="fas fa-times-circle icon"></i>
+            <div class="metric-card success">
+              <i class="fas fa-check-circle icon"></i>
               <h4>Failed Requests</h4>
-              <div class="metric-value">3237</div>
+              <div class="metric-value">0</div>
             </div> 
             
           
@@ -503,10 +503,10 @@
             <div class="metric-value">0</div>
           </div>
           
-          <div class="metric-card danger">
+          <div class="metric-card success">
             <i class="fas fa-eye icon"></i>
             <h4>Failed Checks</h4>
-            <div class="metric-value">1616</div>
+            <div class="metric-value">0</div>
           </div>
         </div>
 
@@ -540,87 +540,121 @@
                 <tbody>
                   
                   <tr>
+                    <td><b>duracao_voto_aceito</b></td>
+                    
+                      <td class="">182.03</td>
+                    
+                      <td class="">8.08</td>
+                    
+                      <td class="">163.01</td>
+                    
+                      <td class="">1007.24</td>
+                    
+                      <td class="">331.29</td>
+                    
+                      <td class="">384.98</td>
+                     
+                  </tr>
+                  
+                  <tr>
                     <td><b>http_req_blocked</b></td>
                     
-                      <td class="">11.30</td>
+                      <td class="">0.47</td>
                     
                       <td class="">0.00</td>
                     
-                      <td class="">5.36</td>
+                      <td class="">0.09</td>
                     
-                      <td class="">191.17</td>
+                      <td class="">70.37</td>
                     
-                      <td class="">28.40</td>
+                      <td class="">0.72</td>
                     
-                      <td class="">47.31</td>
+                      <td class="">1.15</td>
                      
                   </tr>
                   
                   <tr>
                     <td><b>http_req_connecting</b></td>
                     
-                      <td class="">10.71</td>
+                      <td class="">0.37</td>
                     
                       <td class="">0.00</td>
                     
-                      <td class="">5.21</td>
+                      <td class="">0.06</td>
                     
-                      <td class="">191.03</td>
+                      <td class="">70.33</td>
                     
-                      <td class="">26.07</td>
+                      <td class="">0.52</td>
                     
-                      <td class="">43.52</td>
+                      <td class="">0.85</td>
                      
                   </tr>
                   
                   <tr>
                     <td><b>http_req_duration</b></td>
                     
-                      <td class="">454.38</td>
+                      <td class="">92.31</td>
                     
-                      <td class="">0.00</td>
+                      <td class="">1.92</td>
                     
-                      <td class="">466.03</td>
+                      <td class="">26.15</td>
                     
-                      <td class="">2282.18</td>
+                      <td class="">1007.24</td>
                     
-                      <td class="">590.61</td>
+                      <td class="">238.60</td>
                     
-                      <td class="">802.60</td>
+                      <td class="">306.30</td>
+                     
+                  </tr>
+                  
+                  <tr>
+                    <td><b>http_req_duration{fase:voto}</b></td>
+                    
+                      <td class="">171.57</td>
+                    
+                      <td class="">3.72</td>
+                    
+                      <td class="">153.63</td>
+                    
+                      <td class="">1007.24</td>
+                    
+                      <td class="">307.25</td>
+                    
+                      <td class="good">373.30</td>
                      
                   </tr>
                   
                   <tr>
                     <td><b>http_req_receiving</b></td>
                     
-                      <td class="">1.25</td>
+                      <td class="">0.28</td>
                     
-                      <td class="">0.00</td>
+                      <td class="">-6.88</td>
                     
-                      <td class="">0.26</td>
+                      <td class="">0.14</td>
                     
-                      <td class="">132.99</td>
+                      <td class="">19.08</td>
                     
-                      <td class="">3.00</td>
+                      <td class="">0.48</td>
                     
-                      <td class="">4.71</td>
+                      <td class="">0.87</td>
                      
                   </tr>
                   
                   <tr>
                     <td><b>http_req_sending</b></td>
                     
-                      <td class="">0.12</td>
+                      <td class="">0.06</td>
                     
                       <td class="">0.00</td>
                     
-                      <td class="">0.08</td>
+                      <td class="">0.03</td>
                     
-                      <td class="">10.49</td>
+                      <td class="">89.04</td>
                     
-                      <td class="">0.19</td>
+                      <td class="">0.09</td>
                     
-                      <td class="">0.23</td>
+                      <td class="">0.12</td>
                      
                   </tr>
                   
@@ -644,34 +678,34 @@
                   <tr>
                     <td><b>http_req_waiting</b></td>
                     
-                      <td class="">453.01</td>
+                      <td class="">91.96</td>
                     
-                      <td class="">0.00</td>
+                      <td class="">1.83</td>
                     
-                      <td class="">463.97</td>
+                      <td class="">25.81</td>
                     
-                      <td class="">2282.06</td>
+                      <td class="">1007.12</td>
                     
-                      <td class="">587.67</td>
+                      <td class="">238.24</td>
                     
-                      <td class="">801.62</td>
+                      <td class="">306.07</td>
                      
                   </tr>
                   
                   <tr>
                     <td><b>iteration_duration</b></td>
                     
-                      <td class="">577.30</td>
+                      <td class="">346.57</td>
                     
-                      <td class="">23.91</td>
+                      <td class="">8.76</td>
                     
-                      <td class="">476.34</td>
+                      <td class="">255.37</td>
                     
-                      <td class="">30001.95</td>
+                      <td class="">2582.56</td>
                     
-                      <td class="">608.31</td>
+                      <td class="">716.27</td>
                     
-                      <td class="">836.45</td>
+                      <td class="">922.77</td>
                      
                   </tr>
                   
@@ -698,15 +732,55 @@
                       <td
                         class=""
                         title="Failure rate (for *_failed metrics; aligns with Fail Count)"
-                      >100.00%</td>
+                      >0.00%</td>
+                      <td class="">12119.00</td>
                       <td class="">0.00</td>
-                      <td class="">3237.00</td>
+                  </tr>
+                  
+                  <tr>
+                    <td><b>http_req_failed{fase:voto}</b></td>
+                    
+                      <td
+                        class="good"
+                        title="Failure rate (for *_failed metrics; aligns with Fail Count)"
+                      >0.00%</td>
+                      <td class="">6016.00</td>
+                      <td class="">0.00</td>
                   </tr>
                   
                 </tbody>
               </table>
             
 
+            
+              <h4><i class="fas fa-calculator"></i> Counters</h4>
+              <table class="pure-table pure-table-striped">
+                <thead>
+                  <tr>
+                    <th></th>
+                    <th>Count</th> 
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                  <tr>
+                    <td><b>votos_aceitos</b></td>
+                    
+                    
+                      <td class="good">3000.00</td>
+                      
+                  </tr>
+                  
+                  <tr>
+                    <td><b>votos_recusados_pelo_sorteio</b></td>
+                    
+                    
+                      <td class="">3016.00</td>
+                      
+                  </tr>
+                  
+                </tbody>
+              </table>
             
 
             
@@ -724,11 +798,11 @@
                   <i class="fas fa-eye icon"></i>
                   <div class="stat-row">
                     <span class="stat-label">Passed</span>
-                    <span class="stat-value">1621</span>
+                    <span class="stat-value">3001</span>
                   </div>
                   <div class="stat-row">
                     <span class="stat-label">Failed</span>
-                    <span class="stat-value">1616</span>
+                    <span class="stat-value">0</span>
                   </div>
                 </div>
               
@@ -739,11 +813,11 @@
                   <i class="fas fa-redo icon"></i>
                   <div class="stat-row">
                     <span class="stat-label">Total</span>
-                    <span class="stat-value">3237</span>
+                    <span class="stat-value">3000</span>
                   </div>
                   <div class="stat-row">
                     <span class="stat-label">Rate</span>
-                    <span class="stat-value">72.12/s</span>
+                    <span class="stat-value">209.33/s</span>
                   </div>
                 </div>
               
@@ -753,7 +827,7 @@
                 <i class="fas fa-user icon"></i>
                 <div class="stat-row">
                   <span class="stat-label">Min</span>
-                  <span class="stat-value">12</span>
+                  <span class="stat-value">0</span>
                 </div>
                 <div class="stat-row">
                   <span class="stat-label">Max</span>
@@ -767,14 +841,14 @@
                 <div class="stat-row">
                   <span class="stat-label">Total</span>
                   <span class="stat-value">
-                    3237
+                    12119
                     
                   </span>
                 </div>
                 <div class="stat-row">
                   <span class="stat-label">Rate</span>
                   <span class="stat-value">
-                    72.12/s
+                    845.62/s
                     
                   </span>
                 </div>
@@ -785,11 +859,11 @@
                 <i class="fas fa-cloud-download-alt icon"></i>
                 <div class="stat-row">
                   <span class="stat-label">Total</span>
-                  <span class="stat-value">1.90 MB</span>
+                  <span class="stat-value">4.75 MB</span>
                 </div>
                 <div class="stat-row">
                   <span class="stat-label">Rate</span>
-                  <span class="stat-value">0.04 mB/s</span>
+                  <span class="stat-value">0.33 mB/s</span>
                 </div>
               </div>
 
@@ -798,11 +872,11 @@
                 <i class="fas fa-cloud-upload-alt icon"></i>
                 <div class="stat-row">
                   <span class="stat-label">Total</span>
-                  <span class="stat-value">0.84 MB</span>
+                  <span class="stat-value">2.48 MB</span>
                 </div>
                 <div class="stat-row">
                   <span class="stat-label">Rate</span>
-                  <span class="stat-value">0.02 mB/s</span>
+                  <span class="stat-value">0.17 mB/s</span>
                 </div>
               </div>
             </div>
@@ -814,6 +888,35 @@
           <div class="tab">
             
 
+            
+              
+              <h2 class="group-header" onclick="tabClickHandler(event)">Group - teardown</h2>
+              <div>
+                
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Check Name</th>
+                        <th>Passes</th>
+                        <th>Failures</th>
+                        <th>% Pass</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      
+                        <tr class="checkDetails">
+                          <td width="50%">apuração contou todos os votos</td>
+                          <td class="good">1</td>
+                          <td class="">0</td>
+                          <td class="">100.00</td>
+                        </tr>
+                      
+                    </tbody>
+                  </table>
+                
+                
+              </div>
+            
             
 
             <h2>Other Checks</h2>
@@ -829,10 +932,10 @@
               <tbody>
                 
                   <tr class="checkDetails">
-                    <td width="50%">Status é 201 ou 400</td>
-                    <td class="">1621</td>
-                    <td class="failed">1616</td>
-                    <td class="failed">50.08</td>
+                    <td width="50%">voto aceito (201)</td>
+                    <td class="good">3000</td>
+                    <td class="">0</td>
+                    <td class="">100.00</td>
                   </tr>
                 
               </tbody>

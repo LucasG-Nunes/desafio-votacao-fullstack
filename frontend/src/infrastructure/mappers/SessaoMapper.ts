@@ -2,18 +2,17 @@ import { SessaoVotacao } from "@/core/entities/SessaoVotacao";
 
 export interface SessaoDTO {
   id: string;
-  pauta_id: string;
-  data_abertura: string;
-  data_fechamento: string;
+  dataAbertura: string;
+  dataFechamento: string;
 }
 
 export class SessaoMapper {
-  static toDomain(dto: SessaoDTO): SessaoVotacao {
+  static toDomain(dto: SessaoDTO, pautaId: string): SessaoVotacao {
     return new SessaoVotacao(
       dto.id,
-      dto.pauta_id,
-      new Date(dto.data_abertura),
-      new Date(dto.data_fechamento),
+      pautaId,
+      new Date(dto.dataAbertura),
+      new Date(dto.dataFechamento),
     );
   }
 }

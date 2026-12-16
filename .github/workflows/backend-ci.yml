@@ -41,9 +41,23 @@ jobs:
       - name: Permitir execução do gradlew
         run: chmod +x gradlew
 
-      # Os testes de integração sobem um PostgreSQL via Testcontainers,
-      # usando o Docker já disponível no runner
+      - name: Baixar imagem do PostgreSQL
+        env:
+          IMAGEM: postgres:15-alpine
+        run: |
+          for tentativa in 1 2 3 4 5; do
+            if docker pull "public.ecr.aws/docker/library/$IMAGEM"; then
+              docker tag "public.ecr.aws/docker/library/$IMAGEM" "$IMAGEM"
+              exit 0
+            fi
+            echo "Tentativa $tentativa falhou"
+            sleep $((tentativa * 10))
+          done
+          exit 1
+
       - name: Executar testes
+        env:
+          TESTCONTAINERS_RYUK_DISABLED: 'true'
         run: ./gradlew test --no-daemon
 
       - name: Validar empacotamento (bootJar)

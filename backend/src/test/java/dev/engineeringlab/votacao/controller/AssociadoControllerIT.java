@@ -11,6 +11,8 @@ import io.restassured.http.ContentType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
@@ -18,6 +20,8 @@ import static org.hamcrest.Matchers.*;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static io.restassured.RestAssured.given;
 
 class AssociadoControllerIT extends AbstractIntegrationTest {
@@ -101,5 +105,36 @@ class AssociadoControllerIT extends AbstractIntegrationTest {
                 .body("erro", equalTo("Regra de Negócio Violada"))
                 .body("mensagem", containsString("UNABLE_TO_VOTE"));
     }
-}
 
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "{\"cpf\": null}"})
+    @DisplayName("POST /api/v1/associado - Deve retornar 400 quando o CPF não for informado")
+    void deveRetornar400QuandoCpfNaoInformado(String payload) {
+        verificarCpfRejeitado(payload, "O CPF é obrigatório");
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"", "   ", "123", "123456789012", "1234567890A", "123.456.789-01"})
+    @DisplayName("POST /api/v1/associado - Deve retornar 400 quando o CPF estiver em branco ou fora do padrão")
+    void deveRetornar400QuandoCpfForaDoPadrao(String cpf) {
+        verificarCpfRejeitado("{\"cpf\": \"" + cpf + "\"}", "O CPF deve ter 11 dígitos numéricos");
+    }
+
+    private void verificarCpfRejeitado(String payload, String mensagem) {
+        given()
+                .contentType(ContentType.JSON)
+                .body(payload)
+        .when()
+                .post("/api/v1/associado")
+        .then()
+                .statusCode(400)
+                .body("timestamp", notNullValue())
+                .body("status", equalTo(400))
+                .body("erro", equalTo("Erro de Validação nos Campos"))
+                .body("mensagem", equalTo(mensagem))
+                .body("caminho", equalTo("/api/v1/associado"));
+
+        verifyNoInteractions(cpfValidationFacade);
+        assertEquals(0, associadoRepository.count());
+    }
+}
