@@ -1,49 +1,42 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
 import { makeListarPautasUseCase } from "@/app/factories/PautaFactory";
+import { CabecalhoPagina } from "@/presentation/components/molecules/CabecalhoPagina";
+import { ListaPautas } from "@/presentation/components/organisms/ListaPautas";
 import { PautaForm } from "@/presentation/components/organisms/PautaForm";
+import { useTituloDaPagina } from "@/presentation/hooks/useTituloDaPagina";
 
 export function PautasListPage() {
   const listarPautasUseCase = makeListarPautasUseCase();
-  const { data: pautas, isLoading } = useQuery({
+  const {
+    data: pautas,
+    isLoading,
+    error,
+    refetch,
+    isFetching,
+  } = useQuery({
     queryKey: ["pautas"],
     queryFn: () => listarPautasUseCase.execute(),
   });
 
+  useTituloDaPagina("Pautas");
+
   return (
-    <div>
-      <h2>Pautas Disponíveis</h2>
+    <div data-testid="pagina-pautas">
+      <CabecalhoPagina eyebrow="Ordem do dia" titulo="Pautas">
+        Crie uma pauta ou abra uma existente para votar e ver o resultado.
+      </CabecalhoPagina>
+
       <PautaForm />
 
-      {isLoading ? (
-        <p>Carregando...</p>
-      ) : (
-        <ul style={{ marginTop: "24px", listStyle: "none", padding: 0 }}>
-          {pautas?.map((pauta) => (
-            <li
-              key={pauta.id}
-              style={{
-                padding: "12px",
-                border: "1px solid #ccc",
-                marginBottom: "8px",
-              }}
-            >
-              <Link
-                to={`/pautas/${pauta.id}`}
-                style={{
-                  textDecoration: "none",
-                  color: "inherit",
-                  display: "block",
-                }}
-              >
-                <strong>{pauta.descricao}</strong>
-                <br />
-                <small>Criada em: {pauta.criadoEm.toLocaleDateString()}</small>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <h2 className="titulo-lista">Pautas disponíveis</h2>
+
+      <ListaPautas
+        pautas={pautas}
+        carregando={isLoading}
+        atualizando={isFetching}
+        erro={error}
+        onTentarDeNovo={() => void refetch()}
+      />
     </div>
   );
 }

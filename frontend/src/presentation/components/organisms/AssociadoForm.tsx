@@ -2,9 +2,15 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useCadastrarAssociado } from "@/presentation/hooks/useCadastrarAssociado";
+import { Alerta } from "@/presentation/components/molecules/Alerta";
+import { Botao } from "@/presentation/components/atoms/Botao";
+import { formatarCpf, somenteDigitos } from "@/utils/cpf";
+import { CampoFormulario } from "@/presentation/components/molecules/CampoFormulario";
+import { MensagemCampo } from "@/presentation/components/atoms/MensagemCampo";
+import { mensagemDeErro } from "@/utils/mensagemDeErro";
 
 const associadoSchema = z.object({
-  cpf: z.string().length(11, "O CPF deve ter exatamente 11 caracteres."),
+  cpf: z.string().length(11, "O CPF deve ter exatamente 11 números."),
 });
 
 type AssociadoFormData = z.infer<typeof associadoSchema>;
@@ -25,31 +31,54 @@ export function AssociadoForm({ onSuccess }: AssociadoFormProps) {
   });
 
   const onSubmit = ({ cpf }: AssociadoFormData) => {
-    cadastrar(cpf, {
-      onSuccess: () => {
-        console.log("deu certo");
-        onSuccess?.();
-      },
-      onError: () => {
-        console.log("deu erro");
-      },
-    });
+    cadastrar(cpf, { onSuccess: () => onSuccess?.() });
   };
 
+  const campoCpf = register("cpf", {
+    setValueAs: (valor?: string) => somenteDigitos(valor ?? ""),
+    onChange: (evento: { target: HTMLInputElement }) => {
+      const campo = evento.target;
+      const cursorNoFim = campo.selectionStart === campo.value.length;
+      if (cursorNoFim) campo.value = formatarCpf(campo.value);
+    },
+  });
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)}>
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="painel pilha"
+      data-tour="identificacao"
+      data-testid="form-associado"
+      noValidate
+    >
       <h2>Identifique-se para votar</h2>
-      <div>
-        <label>CPF:</label>
-        <input placeholder="Apenas números" {...register("cpf")} />
+      <CampoFormulario
+        id="cpf"
+        rotulo="CPF"
+        data-testid="campo-cpf"
+        aria-required="true"
+        className="numerico"
+        inputMode="numeric"
+        autoComplete="off"
+        placeholder="000.000.000-00"
+        invalido={!!errors.cpf}
+        aria-describedby={errors.cpf ? "cpf-erro" : undefined}
+        {...campoCpf}
+      >
         {errors.cpf && (
-          <span style={{ color: "red" }}>{errors.cpf.message}</span>
+          <MensagemCampo id="cpf-erro" tipo="erro">
+            {errors.cpf.message}
+          </MensagemCampo>
         )}
-      </div>
-      {error && <div style={{ color: "red" }}>Erro ao cadastrar CPF.</div>}
-      <button type="submit" disabled={isPending}>
+      </CampoFormulario>
+      {error && (
+        <Alerta tipo="erro">
+          {mensagemDeErro(error, "Erro ao cadastrar CPF.")}
+        </Alerta>
+      )}
+      <Botao type="submit" data-testid="botao-entrar" carregando={isPending}>
         {isPending ? "Entrando..." : "Entrar"}
-      </button>
+      </Botao>
     </form>
   );
 }

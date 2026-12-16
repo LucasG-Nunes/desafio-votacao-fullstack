@@ -1,70 +1,70 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import { ChevronLeft } from "lucide-react";
+import { BotaoLink } from "@/presentation/components/atoms/BotaoLink";
+import { ConteudoCarregando } from "@/presentation/components/molecules/ConteudoCarregando";
+import { ICONE_DECORATIVO } from "@/presentation/constants/icones";
+import { Alerta } from "@/presentation/components/molecules/Alerta";
+import { CabecalhoPagina } from "@/presentation/components/molecules/CabecalhoPagina";
+import { PainelSessao } from "@/presentation/components/organisms/PainelSessao";
+import { useTituloDaPagina } from "@/presentation/hooks/useTituloDaPagina";
 import { usePautaDetalhes } from "@/presentation/hooks/usePautaDetalhes";
-import { AbrirSessaoForm } from "@/presentation/components/organisms/AbrirSessaoForm";
-import { ResultadoPanel } from "@/presentation/components/organisms/ResultadoPanel";
+import { formatarData } from "@/utils/horarioDaSessao";
+import { mensagemDeErro } from "@/utils/mensagemDeErro";
+
+const PAUTA_AUSENTE = "Pauta não encontrada.";
+
+function VoltarParaPautas() {
+  return (
+    <BotaoLink
+      data-testid="botao-voltar"
+      to="/pautas"
+      variante="discreto"
+      className="voltar"
+    >
+      <ChevronLeft {...ICONE_DECORATIVO} />
+      Pautas
+    </BotaoLink>
+  );
+}
 
 export function PautaDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { data: pauta, isLoading, error } = usePautaDetalhes(id!);
+  const { data: pauta, isLoading, error, refetch } = usePautaDetalhes(id!);
 
-  if (isLoading) return <div>Carregando...</div>;
-  if (error || !pauta) return <div>Pauta não encontrada.</div>;
+  useTituloDaPagina(pauta?.descricao ?? "Pauta");
+
+  if (isLoading)
+    return (
+      <div data-testid="pagina-pauta">
+        <VoltarParaPautas />
+        <ConteudoCarregando
+          rotulo="Carregando pauta..."
+          className="pilha"
+          esqueletos={[
+            { altura: 44, largura: "80%" },
+            { altura: 20, largura: "35%" },
+            { altura: 220 },
+          ]}
+        />
+      </div>
+    );
+  if (!pauta)
+    return (
+      <div data-testid="pagina-pauta">
+        <VoltarParaPautas />
+        <Alerta tipo="erro">
+          {error ? mensagemDeErro(error, PAUTA_AUSENTE) : PAUTA_AUSENTE}
+        </Alerta>
+      </div>
+    );
 
   return (
-    <div>
-      <h2>Detalhes da Pauta</h2>
-      <p>
-        <strong>Descrição:</strong> {pauta.descricao}
-      </p>
-      <p>
-        <strong>Criada em:</strong> {pauta.criadoEm.toLocaleDateString()}
-      </p>
-
-      <div
-        style={{
-          marginTop: "32px",
-          padding: "16px",
-          border: "1px solid #eee",
-          borderRadius: "8px",
-        }}
-      >
-        {!pauta.sessao ? (
-          <div>
-            <p>Nenhuma sessão aberta para esta pauta.</p>
-            <AbrirSessaoForm pautaId={pauta.id} />
-          </div>
-        ) : pauta.sessao.aberta ? (
-          <div>
-            <h3>Sessão Ativa</h3>
-            <p>
-              <strong>Encerramento previsto para:</strong>{" "}
-              {pauta.sessao.dataFechamento.toLocaleString()}
-            </p>
-            <Link
-              to={`/votar/${pauta.sessao.id}`}
-              style={{
-                display: "inline-block",
-                background: "blue",
-                color: "white",
-                padding: "12px 24px",
-                textDecoration: "none",
-                borderRadius: "4px",
-                marginTop: "12px",
-              }}
-            >
-              Ir para Votação
-            </Link>
-          </div>
-        ) : (
-          <div>
-            <h3 style={{ color: "gray" }}>Sessão Encerrada</h3>
-            <p>
-              Data de fechamento: {pauta.sessao.dataFechamento.toLocaleString()}
-            </p>
-            <ResultadoPanel pautaId={pauta.id} />
-          </div>
-        )}
-      </div>
+    <div data-testid="pagina-pauta">
+      <VoltarParaPautas />
+      <CabecalhoPagina titulo={pauta.descricao} tamanho="pauta">
+        Criada em {formatarData(pauta.criadoEm)}
+      </CabecalhoPagina>
+      <PainelSessao pauta={pauta} onEncerrar={() => void refetch()} />
     </div>
   );
 }
