@@ -19,10 +19,14 @@ No cooperativismo, cada associado tem um voto e as decisões são tomadas em ass
 
 | Ambiente | Aplicação | Swagger UI |
 | --- | --- | --- |
-| Publicado (HTTPS) | `https://<DOMINIO_CLOUDFRONT>` | `https://<DOMINIO_CLOUDFRONT>/swagger-ui/index.html` |
+| Produção (HTTPS) | <https://d1mi0somq5eh9f.cloudfront.net> | <https://d1mi0somq5eh9f.cloudfront.net/swagger-ui/index.html> |
 | Local | <http://localhost:5173> | <http://localhost:8080/swagger-ui/index.html> |
 
-> `<DOMINIO_CLOUDFRONT>` é o valor do output `cloudfront_url` do Terraform.
+### Demonstração
+
+![Demonstração da aplicação em produção](docs/demo/prd_votacao.gif)
+
+Versão em vídeo, com melhor qualidade: [prd_votacao.mp4](docs/demo/prd_votacao.mp4).
 
 **Documentação por área:** [Backend](backend/README.md) · [Frontend](frontend/README.md) · [Infraestrutura](infra/README.md) · [Enunciado do desafio](docs/desafio.md)
 
